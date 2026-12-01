@@ -285,6 +285,49 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .sumtbl h3{font-size:12px;color:var(--lamp);margin:0 0 6px}
 .sumtbl p{color:var(--muted);font-size:13px;margin:0 0 10px}
 @media(max-width:560px){.ali.top .sprite{width:40px}.ali.top .bubble{font-size:13px}}
+/* ---- intro 30 saat ---- */
+.ifx .clouds{transform:translateX(-360px);transition:transform 2.6s ease-out}
+.ifx.storm .clouds{transform:none}
+.ifx.done .clouds{transform:translateX(560px);transition:transform 4s ease-in}
+.iali{transition-property:transform;transition-timing-function:linear}
+.iwire{fill:none;stroke:#d8b26a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-out}
+.iwire.on{stroke-dashoffset:0}
+.ibroken{opacity:0;transition:opacity .2s}.ifx.broke .ibroken{opacity:1}.ifx.broke .iwires{opacity:0}
+.ibar{height:8px;background:var(--night);border:2px solid var(--line);margin:8px 0 0}
+.ibar i{display:block;height:100%;width:0;background:var(--lamp)}
+.ibar.run i{animation:ibar 30s linear forwards}.ibar.full i{width:100%;animation:none}
+@keyframes ibar{to{width:100%}}
+#s-intro .bubble{min-height:3.2em}
+/* ---- responsif: telefon, tablet, komputer riba ---- */
+#app{width:100%}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.panel{padding:clamp(12px,2.6vw,18px)}
+.actions{row-gap:14px}
+@media(max-width:600px){
+  body{font-size:15px;padding-top:8px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .panel{box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+  .actions .btn{flex:1 1 140px}
+  .opt{font-size:15px;padding:10px;gap:10px}
+  .qtext{font-size:16px}
+  .lvhead h2{font-size:11px}.meta{font-size:13px}
+  .chip{font-size:8px;padding:6px 7px;gap:6px}
+  .topbar .chips{gap:6px}
+  .hero h1{font-size:17px}
+  .namebox{max-width:none}
+  #bgmBtn{font-size:8px;padding:6px 8px;min-height:30px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .res .score-big{font-size:30px}
+  .fig{max-width:100%}
+}
+@media(min-width:601px) and (max-width:1024px){
+  #app{max-width:900px}
+  .opt{min-height:54px}
+  .btn{min-height:48px}
+}
+@media(min-width:1025px){#app{max-width:1040px}}
+@media(orientation:landscape) and (max-height:540px){
+  .map{max-width:calc((100vh - 120px) * 10 / 7);margin-left:auto;margin-right:auto}
+  .ali.top{margin-bottom:8px}.ali.top .sprite{width:36px}
+}
 </style>
 <div id="sky"><div id="moon"></div></div>
 <div id="confetti"></div>
@@ -380,6 +423,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           <button class="btn alt small" id="hintBtn" hidden>PETUNJUK (-1)</button>
           <button class="btn" id="nextBtn" hidden>SETERUSNYA</button>
           <button class="btn" id="retryBtn" hidden>ULANG LEVEL</button>
+          <button class="btn" id="scoreBtn" hidden>LIHAT MARKAH</button>
+          <button class="btn alt" id="menuBtn" hidden>KEMBALI KE MENU</button>
         </div>
         <div id="fb" aria-live="polite"></div>
       </div>
@@ -426,6 +471,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="sumtbl" id="winSum"></div>
       <div class="actions">
         <button class="btn" id="winLb">PAPAN MARKAH</button>
+        <button class="btn alt" id="winMenu">KEMBALI KE MENU</button>
         <button class="btn alt" id="winAgain">MAIN SEMULA</button>
       </div>
     </div>
@@ -631,20 +677,20 @@ const LV=[
  x:'Pak Ali mempunyai satu bateri dan satu mentol. Dia kemudian menambahkan perintang boleh laras untuk mengubah rintangan litar.\n\nSoalan 1: Apakah yang berlaku kepada arus apabila rintangan litar ditingkatkan, dengan voltan bateri dikekalkan?',
  o:['Arus meningkat kerana bateri membekalkan lebih banyak arus.','Arus kekal sama kerana bateri membekalkan arus yang tetap.','Arus berkurang kerana rintangan litar meningkat.','Arus menjadi sifar kerana bateri tidak lagi membekalkan voltan.'],a:2},
 {k:'Observe',lab:'l4',x:'Aktiviti: Siasat kesan rintangan terhadap arus\n1. Pasang perintang boleh laras, ammeter dan voltmeter pada litar.\n2. Gerakkan peluncur rintangan dari nilai rendah ke nilai tinggi.\n3. Perhatikan bacaan ammeter dan voltmeter.'},
-{k:'Explain',sc:1,x:'Soalan 2: Apakah kuantiti elektrik yang dibekalkan oleh bateri untuk membolehkan arus mengalir dalam litar?',
- o:['Arus elektrik yang sentiasa tetap.','Beza keupayaan yang membekalkan tenaga kepada setiap unit cas elektrik.','Rintangan elektrik yang menentukan kadar aliran cas.','Elektron yang digunakan sepenuhnya oleh mentol.'],a:1,
- h:'Bacaan voltmeter merentasi bateri kekal walaupun arus berubah. Apakah yang diukur oleh voltmeter?',
- e:'Bateri membekalkan beza keupayaan (voltan), iaitu tenaga kepada setiap unit cas elektrik. Dalam aktiviti tadi, voltan bateri kekal 6.0 V, tetapi arus berkurang apabila rintangan bertambah (I = V / R). Jadi bateri tidak membekalkan arus yang tetap.'}]},
+{k:'Explain',sc:1,x:'Pak Ali menyambungkan dua perintang yang berbeza nilai rintangan secara bergilir-gilir kepada sebuah bateri ideal 6 V. Perintang pertama mempunyai rintangan 3 Ω, manakala perintang kedua mempunyai rintangan 6 Ω.\nApabila Pak Ali mengukur arus menggunakan ammeter, dia mendapati bacaan arus bagi kedua-dua litar adalah berbeza.\n\nSoalan 2: Antara pernyataan berikut, yang manakah paling tepat menerangkan pemerhatian tersebut?',
+ o:['Bateri membekalkan arus elektrik yang tetap, tetapi perintang kedua menggunakan lebih banyak arus berbanding perintang pertama.','Bateri mengekalkan beza keupayaan sebanyak 6 V, manakala arus berubah mengikut nilai rintangan dalam litar.','Bateri membekalkan voltan yang berbeza mengikut nilai rintangan yang disambungkan kepadanya.','Arus elektrik yang keluar daripada bateri akan berkurang selepas melalui perintang kerana sebahagian arus telah digunakan.'],a:1,
+ h:'Ingat semula aktiviti tadi: bacaan voltmeter merentasi bateri kekal, tetapi bacaan ammeter berubah. Gunakan I = V / R.',
+ e:'Bateri ideal mengekalkan beza keupayaan 6 V walau apa pun perintang yang disambung. Mengikut I = V / R, arus ialah 2 A bagi perintang 3 Ω dan 1 A bagi perintang 6 Ω. Arus berbeza kerana rintangan berbeza; bateri tidak membekalkan arus yang tetap dan arus tidak digunakan oleh perintang.'}]},
 
 {t:'SK Parit Keroma',f:'Hubungan antara arus, voltan dan kecerahan mentol',say:'Saya mahu lampu kampung lebih terang. Ubah voltan dan perhatikan arus serta kecerahan mentol.',st:[
 {k:'Predict',f:[{loop:{L:[{k:'bat'}],T:[{k:'amm'}],R:[{k:'bulb',on:true}],par:{side:'R'},alt:'Litar dengan bateri, ammeter, mentol dan voltmeter'}}],
  x:'Pak Ali ingin meningkatkan kecerahan lampu di kampung. Dia menggantikan bateri asal dengan sumber voltan yang lebih tinggi, manakala rintangan mentol dianggap malar.\n\nSoalan 1: Apakah yang berlaku kepada arus dan kecerahan mentol apabila voltan ditingkatkan?',
  o:['Arus berkurang dan mentol menjadi malap.','Arus meningkat dan mentol menjadi lebih terang.','Arus kekal sama dan mentol menjadi lebih terang.','Arus dan kecerahan mentol tidak berubah.'],a:1},
 {k:'Observe',lab:'l5',x:'Aktiviti: Bina litar untuk menyiasat kesan voltan terhadap arus dan kecerahan mentol.\n1. Pasang komponen yang sesuai pada litar.\n2. Ubah voltan bateri kepada 1.5 V, 3.0 V dan 4.5 V.\n3. Perhatikan perubahan arus dan kecerahan mentol.'},
-{k:'Explain',sc:1,x:'Soalan 2: Apakah kuantiti elektrik yang dibekalkan oleh bateri untuk membolehkan arus mengalir dalam litar?',
- o:['Arus elektrik yang sentiasa tetap.','Beza keupayaan yang membekalkan tenaga kepada setiap unit cas elektrik.','Rintangan elektrik yang menentukan kadar aliran cas.','Elektron yang digunakan sepenuhnya oleh mentol.'],a:1,
- h:'Bateri memberikan tenaga kepada setiap unit cas. Apakah nama kuantiti itu?',
- e:'Bateri membekalkan beza keupayaan (voltan), iaitu tenaga yang diberikan kepada setiap unit cas elektrik. Beza keupayaan inilah yang mendorong cas mengalir; kadar alirannya (arus) pula bergantung pada rintangan.'}]},
+{k:'Explain',sc:1,x:'Pak Ali menyambungkan sebuah mentol kepada bateri 3 V. Kemudian, dia menggantikan bateri tersebut dengan bateri 6 V tanpa mengubah mentol atau susunan litar.\nSelepas penggantian bateri, mentol didapati menyala dengan lebih terang dan bacaan ammeter meningkat.\n\nSoalan 2: Apakah penjelasan yang paling tepat tentang perubahan tersebut?',
+ o:['Bateri 6 V membekalkan lebih banyak elektron kepada mentol, menyebabkan bilangan cas elektrik dalam litar bertambah.','Peningkatan beza keupayaan menyebabkan setiap unit cas elektrik menerima lebih banyak tenaga, lalu meningkatkan arus dan kadar pemindahan tenaga kepada mentol.','Peningkatan voltan menyebabkan rintangan mentol berkurang secara automatik, lalu menyebabkan arus meningkat.','Bateri 6 V membekalkan arus yang lebih tetap berbanding bateri 3 V, menyebabkan mentol menyala dengan lebih terang.'],a:1,
+ h:'Voltan ialah tenaga yang diberikan kepada setiap unit cas. Apakah yang berlaku apabila voltan bertambah tetapi rintangan mentol tidak berubah?',
+ e:'Beza keupayaan yang lebih tinggi bermakna setiap unit cas elektrik menerima lebih banyak tenaga. Rintangan mentol tidak berubah, jadi arus meningkat (I = V / R) dan kadar pemindahan tenaga kepada mentol bertambah, maka mentol lebih terang. Bateri tidak menambah bilangan elektron dalam litar dan rintangan mentol tidak berkurang dengan sendirinya.'}]},
 
 {t:'Kilang Padi Sapi',f:'Rintangan, arus dan kecerahan mentol dalam litar bersiri',say:'Cabaran akhir! Bina litar bersiri dengan perintang dan lihat apa yang berlaku kepada kecerahan mentol.',st:[
 {k:'Predict',f:[{loop:{L:[{k:'bat'}],T:[{k:'res'}],R:[{k:'bulb',on:true}],B:[{k:'amm'}],cap:'Perintang boleh laras: 2 Ω kepada 8 Ω',alt:'Litar bersiri dengan bateri, perintang, mentol dan ammeter'}}],
@@ -821,35 +867,67 @@ $('nameForm').addEventListener('submit',e=>{e.preventDefault();SFX.click();
   if(load()){say('mapSay','Selamat kembali, '+n+'! Teruskan memulihkan rumah yang masih gelap.');renderMap();show('map');}
   else{playIntro(n);show('intro');}
 });
-let introT=[];
-const BOLT='<polygon points="272,0 250,38 264,38 246,80 284,34 268,34 292,0" fill="#fff6b0"/>';
-const SPARK='<g transform="translate(246 80)"><line class="spk" x1="0" y1="0" x2="-22" y2="-8"/><line class="spk" x1="0" y1="0" x2="22" y2="-10"/><line class="spk" x1="0" y1="0" x2="-14" y2="16"/><line class="spk" x1="0" y1="0" x2="16" y2="14"/><line class="spk" x1="0" y1="0" x2="0" y2="-20"/></g>';
-const POLE='<g><rect x="243" y="80" width="6" height="72" fill="#4a5578"/><rect x="230" y="86" width="32" height="4" fill="#4a5578"/><rect x="250" y="96" width="14" height="12" fill="#6b7aa8"/></g>';
-function fxLayer(){
+let introT=[],introTok=0;
+const BOLT='<polygon points="272,0 250,30 264,30 248,62 284,24 268,24 292,0" fill="#fff6b0"/>';
+/* Pak Ali sebagai arkitek elektrik: topi keselamatan dan tali pinggang alatan */
+const ALI_ENG=["...yyyyyy...","..yyyyyyyy..",".hhhhhhhhhh.","...feffef...","...ffffff...","...fmmmmf...","..gggggggg..",".fgggggggggf",".fgggggggggf","..tttttttt..","..ssssssss..","..ssssssss..","...bb..bb...","...bb..bb...","..kk....kk.."];
+const ENG_PAL=Object.assign({},ALI_PAL,{y:'#ffcf4a',h:'#e59a1a',t:'#5a3a22'});
+const engSVG=()=>`<svg viewBox="0 0 12 15" shape-rendering="crispEdges" role="img" aria-label="Pak Ali, arkitek elektrik">${rects(ALI_ENG,ENG_PAL,0,0,1)}</svg>`;
+const WIRES=[[232,63,48,72],[234,63,140,54],[236,63,94,120],[256,63,324,54],[258,63,416,72],[260,63,462,120]];
+function introLayer(){
   let rain='';for(let i=0;i<80;i++){const x=Math.round(Math.random()*540-10);
     rain+='<line class="rd" x1="'+x+'" y1="-12" x2="'+(x-5)+'" y2="0" style="animation-duration:'+(.45+Math.random()*.4).toFixed(2)+'s;animation-delay:-'+(Math.random()*.9).toFixed(2)+'s"/>';}
-  return '<svg class="fxs" viewBox="0 0 520 200" aria-hidden="true"><g class="cin"><ellipse class="stormc" cx="90" cy="26" rx="70" ry="18"/><ellipse class="stormc" cx="160" cy="36" rx="52" ry="14"/><ellipse class="stormc" cx="390" cy="24" rx="74" ry="18"/><ellipse class="stormc" cx="455" cy="36" rx="48" ry="14"/><ellipse class="stormc" cx="260" cy="14" rx="62" ry="14"/></g>'+POLE+'<g class="rainG">'+rain+'</g><g id="boltG"></g><g id="sparkG"></g></svg>';
+  const wires=WIRES.map((w,i)=>{const mx=(w[0]+w[2])/2,my=Math.max(w[1],w[3])+18;return '<path class="iwire" id="iw'+i+'" pathLength="1" d="M'+w[0]+' '+w[1]+' Q'+mx+' '+my+' '+w[2]+' '+w[3]+'"/>'}).join('');
+  const broken='<g class="ibroken"><g fill="none" stroke-linecap="round" stroke-width="2.2">'
+    +'<path d="M232 63 Q210 76 196 102" stroke="#d8b26a"/><path d="M234 63 Q214 92 222 118" stroke="#d8b26a"/><path d="M258 63 Q284 80 298 108" stroke="#d8b26a"/><path d="M260 63 Q276 96 268 124" stroke="#d8b26a"/>'
+    +'<path d="M236 58 c6 -8 12 8 18 0 s10 -8 4 4 s-14 6 -20 -2 s8 -10 14 -4" stroke="#ff6f61"/></g>'
+    +[[196,102],[222,118],[298,108],[268,124],[246,56]].map((p,i)=>'<g class="lant" style="animation-delay:'+(i*.13)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#fff6b0"/><path d="M'+(p[0]-6)+' '+p[1]+'h12M'+p[0]+' '+(p[1]-6)+'v12" stroke="#ffcf4a" stroke-width="1.5"/></g>').join('')+'</g>';
+  const pole='<g><rect x="243" y="56" width="6" height="140" fill="#4a5578"/><rect x="228" y="60" width="36" height="5" fill="#5a6590"/><circle cx="232" cy="63" r="2.5" fill="#c9d0ea"/><circle cx="260" cy="63" r="2.5" fill="#c9d0ea"/><rect x="250" y="72" width="16" height="14" fill="#6b7aa8"/><rect x="253" y="75" width="10" height="3" fill="#ffcf4a"/>'
+    +'<g fill="#a07f4f"><rect x="252" y="80" width="2.5" height="116"/><rect x="264" y="80" width="2.5" height="116"/>'+[0,1,2,3,4,5,6,7,8].map(i=>'<rect x="252" y="'+(86+i*12.5)+'" width="14" height="2"/>').join('')+'</g>'
+    +'<rect x="208" y="184" width="22" height="12" fill="#d9473c"/><rect x="214" y="180" width="10" height="4" fill="#8a2a22"/></g>';
+  return '<svg class="fxs ifx" viewBox="0 0 520 200" aria-hidden="true"><g class="clouds"><ellipse class="stormc" cx="90" cy="26" rx="70" ry="18"/><ellipse class="stormc" cx="160" cy="36" rx="52" ry="14"/><ellipse class="stormc" cx="390" cy="24" rx="74" ry="18"/><ellipse class="stormc" cx="455" cy="36" rx="48" ry="14"/><ellipse class="stormc" cx="260" cy="14" rx="62" ry="14"/></g>'
+    +'<g class="iwires">'+wires+'</g>'+broken+pole
+    +'<g id="iAli" class="iali" style="transform:translate(-50px,151px)"><g class="bob2">'+rects(ALI_ENG,ENG_PAL,0,0,3)+'</g></g>'
+    +'<g id="iWork" style="opacity:0"><g class="lant"><circle cx="250" cy="66" r="4" fill="#fff6b0"/><path d="M242 66h16M250 58v16M244 60l12 12M256 60l-12 12" stroke="#ffcf4a" stroke-width="1.4"/></g></g>'
+    +'<g class="rainG">'+rain+'</g><g id="boltG"></g></svg>';
 }
+function introType(id,text,speed){const el=$(id),tok=++introTok;el.textContent='';let i=0;
+  const step=()=>{if(tok!==introTok)return;i+=2;el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,speed||28)};step();}
 function playIntro(n){
-  introT.forEach(clearTimeout);introT=[];
+  introT.forEach(clearTimeout);introT=[];introTok++;
   const T=$('introTown'),cap=$('introCap');
   T.className='';
-  T.innerHTML='<div class="scene"><div id="itw"></div>'+fxLayer()+'<div class="flashov" id="iflash"></div></div>';
-  const tw=$('itw'),fx=T.querySelector('.fxs'),fl=$('iflash');
+  T.innerHTML='<div class="scene"><div id="itw"></div>'+introLayer()+'<div class="flashov" id="iflash"></div></div><div class="ibar" id="ibar"><i></i></div>';
+  const tw=$('itw'),fx=T.querySelector('.ifx'),fl=$('iflash'),bar=$('ibar'),ali=()=>$('iAli');
   const draw=(k,sky,hill)=>{tw.innerHTML=townSVG(k,{sky:sky,hill:hill})};
   const at=(ms,fn)=>introT.push(setTimeout(fn,ms));
-  const fin=()=>{introT.forEach(clearTimeout);introT=[];
-    draw(0);fx.classList.remove('storm');fx.classList.add('done');$('boltG').innerHTML='';$('sparkG').innerHTML='';
-    cap.textContent='BLACKOUT! Seluruh Kampung Pisang menjadi gelap gelita.';$('introSkip').hidden=true;$('introAli').hidden=false;$('introActs').hidden=false;
-    say('introText','Tolong, '+n+'! Kilat tadi menyebabkan blackout di Kampung Pisang. Semua rumah gelap dan penduduk kampung bersedih. Bolehkah kamu membantu saya menyelesaikan masalah bekalan elektrik ini dan menyalakan semula kampung kita?');};
-  $('introAli').hidden=true;$('introActs').hidden=true;$('introSkip').hidden=false;
-  draw(10,'#3b4f8f','#2a4466');cap.textContent='Senja di Kampung Pisang. Semua rumah cerah dan meriah...';
-  at(1700,()=>{fx.classList.add('storm');draw(10,'#27315f','#1d3350');cap.textContent='Awan gelap berkumpul. Hujan lebat mula turun...'});
-  at(3300,()=>{$('boltG').innerHTML=BOLT;$('sparkG').innerHTML=SPARK;fl.className='flashov';void fl.offsetWidth;fl.className='flashov go';cap.textContent='KILAT! Petir menyambar pencawang elektrik!';SFX.bad()});
-  at(3900,()=>{$('boltG').innerHTML='';cap.textContent='Lampu-lampu padam satu demi satu...'});
-  for(let k=9;k>=0;k--)at(4000+(9-k)*170,()=>{draw(k,'#1a2250','#17304a');beep(200+k*30,.07)});
-  at(5900,()=>{cap.textContent='BLACKOUT! Seluruh Kampung Pisang menjadi gelap gelita.'});
-  at(6600,fin);
+  const move=(x,y,dur,ease)=>{const g=ali();if(!g)return;g.style.transitionDuration=dur+'s';g.style.transitionTimingFunction=ease||'linear';g.style.transform='translate('+x+'px,'+y+'px)'};
+  const talk=t=>{$('introAli').hidden=false;introType('introText',t,22)};
+  const FINAL='Tolong, '+n+'! Kilat tadi merosakkan pendawaian yang baru saya pasang. Litar di enam buah rumah terputus dan seluruh Kampung Pisang bergelap. Mahukah kamu membantu saya membaiki pendawaian ini dan mencerahkan semula kampung kita?';
+  const fin=()=>{introT.forEach(clearTimeout);introT=[];introTok++;
+    draw(0,'#141a3d','#17304a');fx.classList.remove('storm');fx.classList.add('broke','done');$('boltG').innerHTML='';$('iWork').style.opacity=0;
+    move(232,151,0);bar.className='ibar full';
+    cap.textContent='Pak Ali memerlukan bantuan kamu!';$('introSkip').hidden=true;$('introAli').hidden=false;$('introText').textContent=FINAL;$('introActs').hidden=false;};
+  $('introAli').hidden=true;$('introActs').hidden=true;$('introSkip').hidden=false;$('introText').textContent='';
+  $('introAli').querySelector('.sprite').innerHTML=engSVG();
+  draw(10,'#3b4f8f','#2a4466');bar.className='ibar run';
+  cap.textContent='Senja di Kampung Pisang. Semua rumah cerah dan meriah...';
+  at(1200,()=>{move(200,151,4);cap.textContent='Pak Ali, arkitek elektrik Kampung Pisang, datang membawa peralatan pendawaian.'});
+  at(5300,()=>move(239,151,.9));
+  at(6300,()=>{move(239,50,2.1,'ease-in-out');cap.textContent='Dia memanjat tiang elektrik untuk memasang pendawaian baharu ke setiap rumah.'});
+  at(8500,()=>{$('iWork').style.opacity=1;talk('Sikit lagi siap! Dengan pendawaian baharu ini, Kampung Pisang akan lebih terang.');
+    WIRES.forEach((w,i)=>at(8500+i*550,()=>{const p=$('iw'+i);if(p)p.classList.add('on');beep(900+i*60,.05,'square',.03)}))});
+  at(12300,()=>{fx.classList.add('storm');draw(10,'#27315f','#1d3350');cap.textContent='Tiba-tiba awan gelap berkumpul. Hujan lebat mula turun...';talk('Eh, ribut datang! Saya mesti cepat siapkan kerja ini...')});
+  at(15300,()=>{$('boltG').innerHTML=BOLT;fl.className='flashov';void fl.offsetWidth;fl.className='flashov go';SFX.bad();
+    cap.textContent='KILAT! Petir menyambar tiang elektrik!';$('iWork').style.opacity=0;fx.classList.add('broke');move(176,151,.55,'ease-in');$('introAli').hidden=true});
+  at(15900,()=>{$('boltG').innerHTML=''});
+  for(let k=9;k>=0;k--)at(16300+(9-k)*190,()=>{draw(k,'#1a2250','#17304a');beep(200+k*30,.07)});
+  at(18500,()=>{cap.textContent='BLACKOUT! Pendawaian terputus dan berselirat. Seluruh kampung gelap gelita.'});
+  at(19600,()=>{fx.classList.add('done')});
+  at(20300,()=>{move(232,151,1.3);talk('Aduh... kilat tadi merosakkan pendawaian yang baru saya pasang!')});
+  at(23600,()=>{cap.textContent='Pak Ali cuba membaikinya, tetapi litar terlalu banyak yang rosak.';talk('Litar di enam buah rumah terputus. Saya tidak boleh membaikinya seorang diri.')});
+  at(26800,()=>{cap.textContent='Pak Ali memerlukan bantuan kamu!';talk(FINAL)});
+  at(30000,()=>{$('introSkip').hidden=true;$('introActs').hidden=false;SFX.ok();$('acceptBtn').focus()});
   $('introSkip').onclick=()=>{SFX.click();fin()};
 }
 $('splashLb').onclick=()=>{SFX.click();openLB('splash')};
@@ -1313,7 +1391,7 @@ function renderQ(){
   (q.o||[]).forEach((t,oi)=>{const b=document.createElement('button');b.type='button';b.className='opt';
     const ch=document.createElement('span');ch.className='ch';ch.textContent='ABCDE'[oi];
     const tx=document.createElement('span');tx.textContent=t;b.append(ch,tx);b.onclick=()=>onPick(oi);S.btns[oi]=b;box.appendChild(b);});
-  $('checkBtn').hidden=true;$('nextBtn').hidden=true;$('retryBtn').hidden=true;
+  $('checkBtn').hidden=true;$('nextBtn').hidden=true;$('retryBtn').hidden=true;$('scoreBtn').hidden=true;$('menuBtn').hidden=true;
   $('hintBtn').hidden=true;$('hintBtn').disabled=false;$('hintBtn').textContent='PETUNJUK (-1)';
   setFb('');
   if(q.k==='Observe')say('playSay',q.lab==='l3'?'Bina litar sendiri dan uji dengan suis. Jika buntu, tekan TANYA PAK ALI.':'Perhati dengan teliti. Bina litar sendiri berdasarkan pemahaman kamu.');
@@ -1352,18 +1430,24 @@ function finishScored(ok){
     SFX.ting();save();
     say('playSay',pick(['Betul sekali! Tahniah!','Hebat! Penjelasan yang tepat.','Tepat. Kamu cepat belajar.']));
     setFb('good','TAHNIAH, JAWAPAN TEPAT! +'+award+' MARKAH',q.e);
-    $('nextBtn').textContent=S.qi<L.st.length-1?'SETERUSNYA':'LIHAT KEPUTUSAN';$('nextBtn').hidden=false;$('nextBtn').focus();
+    if(S.qi<L.st.length-1){$('nextBtn').textContent='SETERUSNYA';$('nextBtn').hidden=false;$('nextBtn').focus();}
+    else{commitLevel();say('playSay','Tahniah! Level ini selesai. Tekan LIHAT MARKAH untuk melihat markah kamu.');$('scoreBtn').hidden=false;$('menuBtn').hidden=false;$('scoreBtn').focus();}
   }else{
     SFX.buzz();S.att.pass=false;S.att.score=0;save();sendAttempt(S.cur,S.att);
     say('playSay','Hmm, jawapan itu belum tepat. Fikirkan semula apa yang kamu perhatikan dalam aktiviti tadi.');
     setFb('bad','JAWAPAN MASIH BELUM TEPAT','Penjelasan yang dipilih belum sepadan dengan pemerhatian anda. Level ini perlu diulang. Tekan ULANG LEVEL, kemudian pilih semula rumah ini pada peta.');
-    $('retryBtn').hidden=false;$('retryBtn').focus();
+    $('retryBtn').hidden=false;$('scoreBtn').hidden=false;$('menuBtn').hidden=false;$('retryBtn').focus();
   }
   renderSteps();
 }
-$('retryBtn').onclick=()=>{SFX.click();const i=S.cur;
+function goMenu(){SFX.click();bgmStart();show('splash');}
+$('menuBtn').onclick=goMenu;
+$('winMenu').onclick=goMenu;
+$('scoreBtn').onclick=()=>{SFX.click();showResult(S.cur,S.att.pass===true)};
+function retryToMap(){const i=S.cur;
   say('mapSay','Tidak mengapa, '+S.name+'. Pilih semula Level '+(i+1)+' ('+LV[i].t+') apabila kamu sudah bersedia. Ingat semula apa yang kamu perhatikan.');
-  renderMap();show('map');};
+  renderMap();show('map');}
+$('retryBtn').onclick=()=>{SFX.click();retryToMap()};
 $('hintBtn').onclick=()=>{
   if(S.done||S.typing)return;const q=cur();SFX.click();
   if(!S.hint){S.hint=true;$('hintBtn').textContent='PETUNJUK DIGUNAKAN';}
@@ -1398,28 +1482,40 @@ function armConfirm(b,label,fn){let armed=false,t=null;b.textContent=label;
 function resetGame(){clearData();save();
   say('mapSay','Permainan baharu bermula, '+S.name+'. Semua rekod sesi lama telah dikosongkan. Markah terbaik anda tetap kekal dalam papan markah.');
   renderMap();show('map');}
-function finishLevel(){
-  const i=S.cur,L=LV[i],sc=S.score,pass=S.att.exp.length===nExp(i)&&S.att.exp.every(z=>z.ok);
-  if(!pass)return;
+/* Simpan keputusan level sebaik sahaja Explain terakhir dijawab betul (sebelum pelajar keluar) */
+function commitLevel(){
+  const i=S.cur,sc=S.score,pass=S.att.exp.length===nExp(i)&&S.att.exp.every(z=>z.ok);
+  if(!pass||S.att.pass===true)return pass;
   const stars=sc>=10?3:sc>=9?2:1;
   S.att.pass=true;S.att.score=sc;S.passed[i]=true;
   if(sc>=S.best[i]){S.best[i]=sc;S.stars[i]=stars;}
-  save();submitScore();sendAttempt(i,S.att);
-  if(i===N-1&&litCount()===N){showWin();return;}
-  $('resTitle').textContent='Level '+(i+1)+' selesai!';
+  save();submitScore();sendAttempt(i,S.att);return true;
+}
+function finishLevel(){if(commitLevel())showResult(S.cur,true);}
+function showResult(i,pass){
+  const L=LV[i],sc=pass?S.att.score:0,stars=!pass?0:sc>=10?3:sc>=9?2:1;
+  if(pass&&i===N-1&&litCount()===N){showWin();return;}
+  $('resTitle').textContent='Level '+(i+1)+(pass?' selesai!':' belum selesai');
   $('resScore').textContent=sc+' / 10';
   $('resStars').innerHTML=[1,2,3].map(n=>'<span class="'+(n<=stars?'':'off')+'">★</span>').join('');
   $('resStars').setAttribute('aria-label',stars+' daripada 3 bintang');
-  $('resHouse').innerHTML=houseSVG(i,true);$('resHouse').style.filter='drop-shadow(0 0 10px rgba(255,207,74,.8))';
-  $('resBars').innerHTML='<div class="bar"><span>Explain</span><div class="track"><div class="fill" style="width:'+sc*10+'%"></div></div><span>'+sc+'</span></div>';
+  $('resHouse').innerHTML=houseSVG(i,pass);$('resHouse').style.filter=pass?'drop-shadow(0 0 10px rgba(255,207,74,.8))':'none';
+  $('resBars').innerHTML='<div class="bar"><span>Explain</span><div class="track"><div class="fill'+(pass?'':' low')+'" style="width:'+sc*10+'%"></div></div><span>'+sc+'</span></div>'
+    +'<div class="bar"><span>Jumlah markah</span><div class="track"><div class="fill" style="width:'+Math.round(100*total()/(10*N))+'%"></div></div><span>'+total()+'</span></div>';
   const act=$('resActions');act.innerHTML='';
   const mk=(t,fn,alt)=>{const b=document.createElement('button');b.className='btn'+(alt?' alt':'');b.textContent=t;b.onclick=()=>{SFX.click();fn()};act.appendChild(b);return b;};
-  SFX.win();confetti();
-  const nxt=i<N-1?LV[i+1].t:null;
-  say('resSay','Tahniah, '+S.name+'! Penjelasan kamu tepat dan bekalan elektrik '+L.t+' sudah pulih.'+(sc<10?' Tanpa petunjuk, kamu boleh dapat tiga bintang.':'')+' Tekan SETERUSNYA untuk kembali ke peta.');
-  mk('SETERUSNYA',()=>{say('mapSay',litCount()===N?'Semua rumah sudah bercahaya! Tekan RUMUSAN untuk melihat rumusan penguasaan konsep.':nxt&&!S.passed[i+1]?'Bagus! '+nxt+' kini dibuka. Tekan rumah itu pada peta untuk bermula.':'Pilih rumah seterusnya pada peta.');renderMap();show('map')});
+  if(pass){
+    SFX.win();confetti();
+    const nxt=i<N-1?LV[i+1].t:null;
+    say('resSay','Tahniah, '+S.name+'! Penjelasan kamu tepat dan bekalan elektrik '+L.t+' sudah pulih.'+(sc<10?' Tanpa petunjuk, kamu boleh dapat tiga bintang.':'')+' Tekan SETERUSNYA untuk memilih rumah seterusnya.');
+    mk('SETERUSNYA',()=>{say('mapSay',litCount()===N?'Semua rumah sudah bercahaya! Tekan RUMUSAN untuk melihat rumusan penguasaan konsep.':nxt&&!S.passed[i+1]?'Bagus! '+nxt+' kini dibuka. Tekan rumah itu pada peta untuk bermula.':'Pilih rumah seterusnya pada peta.');renderMap();show('map')});
+  }else{
+    say('resSay','Jawapan Explain belum tepat, jadi markah level ini 0 dan rumah ini masih gelap. Tekan ULANG LEVEL dan cuba lagi.');
+    mk('ULANG LEVEL',retryToMap);
+  }
+  mk('KEMBALI KE MENU',()=>show('splash'),true);
   mk('PAPAN MARKAH',()=>openLB('result'),true);
-  const r=document.createElement('button');r.className='btn alt';act.appendChild(r);armConfirm(r,'MAIN SEMULA',resetGame);
+  if(pass){const r=document.createElement('button');r.className='btn alt';act.appendChild(r);armConfirm(r,'MAIN SEMULA',resetGame);}
   show('result');
 }
 
