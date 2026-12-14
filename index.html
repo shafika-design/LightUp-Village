@@ -1110,10 +1110,11 @@ document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ICO[el.dataset.
 
 /* ---- suara Pak Ali: rakaman mp3 dalam folder audio/ (jika ada), jika tiada guna suara peranti ---- */
 const VO={on:true,au:null,tok:0};
+const AUDIO_DIR=''; /* fail mp3 berada di folder utama repo */
 const hasTTS=()=>'speechSynthesis' in window;
 const MP3C={};
 function hasMp3(key){if(location.protocol==='file:')return Promise.resolve(false);if(key in MP3C)return MP3C[key];
-  return MP3C[key]=fetch('audio/'+key+'.mp3',{method:'HEAD',cache:'no-cache'}).then(r=>r.ok&&/audio|mpeg|octet/i.test(r.headers.get('content-type')||'')).catch(()=>false);}
+  return MP3C[key]=fetch(AUDIO_DIR+key+'.mp3',{method:'HEAD',cache:'no-cache'}).then(r=>r.ok&&/audio|mpeg|octet/i.test(r.headers.get('content-type')||'')).catch(()=>false);}
 /* pilih suara lelaki bahasa Melayu (atau Indonesia) jika ada */
 function pickVoice(){if(!hasTTS())return null;let best=null,bs=-1;
   speechSynthesis.getVoices().forEach(v=>{const l=(v.lang||'').toLowerCase().replace('_','-');let s;if(l.startsWith('ms'))s=100;else if(l.startsWith('id'))s=60;else return;
@@ -1127,7 +1128,7 @@ function unlockVoice(){if(voiceUnlocked||!hasTTS())return;voiceUnlocked=true;try
 function ttsText(t){return t.replace(/(\d+(?:\.\d+)?)\s*Ω/g,'$1 ohm').replace(/(\d+(?:\.\d+)?)\s*V\b/g,'$1 volt').replace(/(\d+(?:\.\d+)?)\s*A\b/g,'$1 ampere').replace(/\bPOE\b/g,'P O E').replace(/\n+/g,'. ').replace(/\.\s*\./g,'.')}
 function speakKey(key,text){stopVoice();if(!VO.on)return;const my=VO.tok;
   hasMp3(key).then(ok=>{if(my!==VO.tok||!VO.on)return;
-    if(ok){const a=new Audio('audio/'+key+'.mp3');VO.au=a;duck(true);a.onended=()=>{if(VO.au===a){VO.au=null;duck(false)}};a.play().catch(()=>{if(VO.au===a){VO.au=null;tts(text)}});}
+    if(ok){const a=new Audio(AUDIO_DIR+key+'.mp3');VO.au=a;duck(true);a.onended=()=>{if(VO.au===a){VO.au=null;duck(false)}};a.play().catch(()=>{if(VO.au===a){VO.au=null;tts(text)}});}
     else tts(text);});}
 /* suara orang tua: lebih perlahan dan nada lebih rendah */
 function tts(text){if(!hasTTS())return;const v=pickVoice(),m=isMale(v),parts=ttsText(text).split(/(?<=[.!?])\s+/).filter(p=>p.trim());
