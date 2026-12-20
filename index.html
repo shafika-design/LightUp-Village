@@ -452,6 +452,33 @@ body.on-splash #moon{display:none}
 #fb:empty{display:none}
 #live .actions{margin-top:14px}
 @media(max-width:600px){.qface{width:44px}.qdlg{gap:8px}.qbtn{font-size:7px;padding:4px 5px}}
+/* ---- v8: panduan pengguna ---- */
+.mn{position:fixed;inset:0;z-index:50;background:rgba(5,7,20,.82);display:flex;align-items:center;justify-content:center;padding:12px}
+.mn-box{width:min(100%,820px);min-width:0;height:min(600px,calc(100svh - 24px));display:flex;flex-direction:column;background:var(--deep);border:3px solid var(--lamp);box-shadow:0 0 0 3px #000,0 0 40px rgba(255,207,74,.25)}
+.mn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:3px solid var(--line)}
+.mn-head h2{margin:0;font-size:14px;color:var(--lamp)}
+.mn-tabs{min-width:0;flex:none;display:flex;gap:6px;padding:10px 14px;overflow-x:auto;border-bottom:3px solid var(--line);scrollbar-width:thin}
+.mn-tabs button{flex:none;font-family:var(--font-display);font-size:9px;line-height:1.3;color:var(--muted);background:var(--night);border:2px solid var(--line);padding:8px 10px;cursor:pointer}
+.mn-tabs button[aria-selected="true"]{color:#1b1203;background:var(--lamp);border-color:var(--lamp)}
+.mn-body{overflow-y:auto;overflow-x:hidden;padding:16px 18px;flex:1;min-height:0}
+.mn-pg h3{margin:0 0 10px;font-size:13px;color:var(--lamp);line-height:1.5}
+.mn-lead{margin:0 0 12px;line-height:1.55}
+.mn-steps,.mn-list{margin:0 0 12px;padding-left:22px;display:grid;gap:10px;line-height:1.55}
+.mn-steps li::marker{color:var(--lamp);font-weight:800}
+.mn-keys{margin:0 0 12px;display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:baseline;line-height:1.5}
+.mn-keys dt{font-weight:800;color:var(--ink)}.mn-keys dd{margin:0;color:var(--muted)}
+.mn-tip{margin:0;padding:10px 12px;border-left:5px solid var(--lamp);background:rgba(255,207,74,.08);line-height:1.55}
+.mk{display:inline-block;font-family:var(--font-display);font-size:8px;line-height:1.3;padding:4px 6px;margin:0 2px;color:#1b1203;background:var(--lamp);border:2px solid #1b1203;vertical-align:1px;white-space:nowrap}
+.mk.alt{color:var(--ink);background:var(--night);border-color:var(--line)}
+.mk.q{color:#16183a;background:#e6dcc0;border-color:#16183a}
+.mn-poe{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.mn-poe span{font-family:var(--font-display);font-size:10px;color:var(--lamp);background:var(--night);border:2px solid var(--lamp);padding:8px 10px;display:grid;gap:4px;text-align:center}
+.mn-poe small{font-family:var(--font-body);font-size:12px;color:var(--muted)}
+.mn-poe i{color:var(--lamp);font-style:normal}
+.mn-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:3px solid var(--line)}
+.mn-foot span{font-family:var(--font-display);font-size:9px;color:var(--muted)}
+.helpBtn{font-family:var(--font-display)}
+@media(max-width:600px){.mn{padding:0}.mn-box{width:100%;height:100svh;border-width:0}.mn-keys{grid-template-columns:1fr;gap:2px 0}.mn-keys dd{margin-bottom:8px}.mn-body{padding:14px}}
 </style>
 <div id="sky"><div id="moon"></div></div>
 <div id="vbg" aria-hidden="true"></div>
@@ -465,6 +492,7 @@ body.on-splash #moon{display:none}
       <div class="sp-top">
         <span class="sp-badge">PERMAINAN FIZIK: LITAR ELEKTRIK</span>
         <div class="sp-links">
+          <button class="sp-link" type="button" id="splashHelp"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="#8a4b00"/><rect x="2" y="2" width="3" height="6" fill="#f4ecd6"/><rect x="5" y="2" width="3" height="6" fill="#f4ecd6"/><rect x="2.5" y="3" width="2" height=".6" fill="#a9b0d8"/><rect x="2.5" y="4.5" width="2" height=".6" fill="#a9b0d8"/><rect x="5.5" y="3" width="2" height=".6" fill="#a9b0d8"/><rect x="5.5" y="4.5" width="2" height=".6" fill="#a9b0d8"/></svg>PANDUAN</button>
           <button class="sp-link" type="button" id="splashLb"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h6v1h2v2l-2 1v1l-2 1v1h1v2h-4v-2h1v-1l-2-1v-1l-2-1v-2h2z" fill="#ffcf4a"/></svg>PAPAN MARKAH</button>
           <a class="sp-link" href="admin.html" id="adminLink"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h4v1h1v3h1v5h-8v-5h1v-3h1zM4 3v2h2v-2z" fill="#a9b0d8"/><rect x="4.5" y="6.5" width="1" height="2" fill="#151a3a"/></svg>GURU / ADMIN</a>
         </div>
@@ -517,6 +545,7 @@ body.on-splash #moon{display:none}
       </div>
       <div class="chips">
         <button class="btn small" id="mapSum" hidden>RUMUSAN</button>
+        <button class="btn alt small" id="mapHelp">PANDUAN</button>
         <button class="btn alt small" id="mapLb">PAPAN MARKAH</button>
         <button class="btn alt small" id="mapMute" aria-pressed="false">BUNYI: ON</button>
         <button class="btn alt small" id="mapExit">KELUAR</button>
@@ -538,6 +567,7 @@ body.on-splash #moon{display:none}
         <p class="meta" id="lvMeta"></p>
       </div>
       <div class="chips">
+        <button class="btn alt small" id="playHelp" type="button">PANDUAN</button>
         <span class="chip">MARKAH <b id="runScore">0</b></span>
       </div>
     </div>
@@ -622,6 +652,97 @@ body.on-splash #moon{display:none}
     </div>
   </section>
 </main>
+<div id="manual" class="mn" hidden role="dialog" aria-modal="true" aria-labelledby="mnTitle">
+  <div class="mn-box">
+    <div class="mn-head">
+      <h2 id="mnTitle">PANDUAN PENGGUNA</h2>
+      <button class="btn alt small" id="mnClose" type="button" aria-label="Tutup panduan">TUTUP &#10005;</button>
+    </div>
+    <div class="mn-tabs" role="tablist" aria-label="Bahagian panduan">
+      <button role="tab" data-mt="0" aria-selected="true">1. MULA</button>
+      <button role="tab" data-mt="1">2. PETA</button>
+      <button role="tab" data-mt="2">3. POE</button>
+      <button role="tab" data-mt="3">4. BINA LITAR</button>
+      <button role="tab" data-mt="4">5. MARKAH</button>
+      <button role="tab" data-mt="5">6. BANTUAN</button>
+    </div>
+    <div class="mn-body">
+      <section class="mn-pg" data-mp="0">
+        <h3>Mula bermain</h3>
+        <p class="mn-lead">Bantu Pak Ali menyalakan semula lampu di 6 rumah Kampung Pisang dengan menjawab soalan tentang litar elektrik.</p>
+        <ol class="mn-steps">
+          <li>Taip <b>nama penuh</b> dan <b>kelas</b> anda, kemudian tekan <span class="mk">MULA PERMAINAN</span>. Gunakan nama yang sama setiap kali supaya markah anda disimpan pada rekod yang sama.</li>
+          <li>Tonton cerita Pak Ali (3 scene). Tekan <span class="mk">SETERUSNYA &#9654;</span> untuk ke scene berikutnya, atau <span class="mk alt">LANGKAU</span> untuk terus ke scene akhir.</li>
+          <li>Tekan <span class="mk alt">DENGAR SEMULA</span> untuk mendengar dialog sekali lagi, atau <span class="mk alt">SUARA: ON</span> untuk menutup suara.</li>
+          <li>Tekan <span class="mk">TERIMA MISI</span> untuk masuk ke peta kampung.</li>
+        </ol>
+        <p class="mn-tip"><b>Tip:</b> Pakai fon telinga atau kuatkan bunyi supaya dapat mendengar Pak Ali.</p>
+      </section>
+      <section class="mn-pg" data-mp="1" hidden>
+        <h3>Peta Kampung Pisang</h3>
+        <p class="mn-lead">Setiap rumah ialah satu level. Rumah yang gelap belum dipulihkan; rumah yang bercahaya sudah selesai.</p>
+        <ol class="mn-steps">
+          <li>Tekan sebuah rumah untuk memulakan level itu. Mulakan dengan <b>Level 1</b>.</li>
+          <li>Rumah seterusnya <b>dikunci</b> sehingga anda menjawab soalan Explain level sebelumnya dengan betul.</li>
+          <li>Bahagian atas peta menunjukkan <b>MARKAH</b>, <b>BINTANG</b> (maksimum 18) dan bilangan <b>RUMAH</b> yang sudah bercahaya.</li>
+        </ol>
+        <dl class="mn-keys">
+          <dt><span class="mk">RUMUSAN</span></dt><dd>Jadual penguasaan konsep anda (muncul selepas anda menyelesaikan level).</dd>
+          <dt><span class="mk alt">PAPAN MARKAH</span></dt><dd>Kedudukan markah semua pemain.</dd>
+          <dt><span class="mk alt">BUNYI: ON</span></dt><dd>Hidupkan atau matikan muzik dan bunyi.</dd>
+          <dt><span class="mk alt">KELUAR</span></dt><dd>Kembali ke skrin utama. Kemajuan anda disimpan.</dd>
+        </dl>
+      </section>
+      <section class="mn-pg" data-mp="2" hidden>
+        <h3>Tiga langkah dalam setiap level</h3>
+        <div class="mn-poe" aria-hidden="true"><span>RAMAL<small>Predict</small></span><i>&#9654;</i><span>PERHATI<small>Observe</small></span><i>&#9654;</i><span>TERANG<small>Explain</small></span></div>
+        <ol class="mn-steps">
+          <li><b>Predict (Ramal).</b> Pilih apa yang anda jangka akan berlaku, kemudian tekan <span class="mk">SEMAK JAWAPAN</span>. Ramalan direkod untuk analisis, tetapi <b>tidak dimarkahkan</b>, jadi jawab dengan jujur.</li>
+          <li><b>Observe (Perhati).</b> Bina litar dan uji dengan suis (lihat bahagian <b>4. BINA LITAR</b>). Selepas kotak <b>PEMERHATIAN SELESAI</b> muncul, tekan <span class="mk">SETERUSNYA</span> di bawahnya.</li>
+          <li><b>Explain (Terang).</b> Pilih penjelasan yang betul berdasarkan pemerhatian anda. Hanya jawapan Explain yang betul membuka rumah seterusnya.</li>
+        </ol>
+        <p class="mn-lead">Pak Ali membacakan setiap soalan. Tekan <span class="mk q">&#128264; DENGAR</span> untuk mendengar semula. Tekan <span class="mk alt">&#9664; BACK</span> untuk melihat langkah sebelumnya (paparan sahaja, jawapan tidak boleh ditukar).</p>
+        <p class="mn-tip"><b>Jika jawapan Explain salah:</b> pilihan bertukar merah dan jawapan betul tidak ditunjukkan. Tekan <span class="mk">ULANG LEVEL</span>, perhati litar sekali lagi dan cuba semula. Anda boleh mengulang tanpa had.</p>
+      </section>
+      <section class="mn-pg" data-mp="3" hidden>
+        <h3>Bina litar: seret dan lepas</h3>
+        <ol class="mn-steps">
+          <li><b>Komputer:</b> tekan dan tahan komponen (bateri, mentol, suis, ammeter, perintang) di kotak komponen, seret ke petak litar, kemudian lepaskan.</li>
+          <li><b>Telefon atau tablet:</b> ketik komponen sekali, kemudian ketik petak litar yang anda mahu.</li>
+          <li><b>Tukar atau buang komponen:</b> seret komponen keluar dari litar, atau ketik komponen di dalam petak untuk mengembalikannya ke kotak komponen.</li>
+          <li>Tekan <b>suis</b> pada litar untuk menghidupkannya, kemudian perhatikan mentol dan bacaan meter.</li>
+        </ol>
+        <p class="mn-tip"><b>Jangan risau tersalah letak.</b> Anda boleh mencuba susunan berbeza dan melihat apa yang berlaku. Jika buntu di Level 3, tekan <span class="mk alt">TANYA PAK ALI</span>.</p>
+      </section>
+      <section class="mn-pg" data-mp="4" hidden>
+        <h3>Markah dan bintang</h3>
+        <ul class="mn-list">
+          <li>Setiap level bernilai <b>10 markah</b>, diberi apabila soalan Explain dijawab betul. Jumlah maksimum: <b>60 markah</b>.</li>
+          <li>Butang <span class="mk alt">PETUNJUK (-1)</span> memberi bantuan, tetapi markah soalan itu ditolak 1.</li>
+          <li>Bintang: <b>3 bintang</b> untuk 10 markah, <b>2 bintang</b> untuk 9 markah, <b>1 bintang</b> untuk markah lain.</li>
+          <li>Jika anda mengulang level, <b>markah terbaik</b> anda yang disimpan.</li>
+          <li>Selepas semua rumah bercahaya, tekan <span class="mk">RUMUSAN</span> untuk melihat jadual <b>Rumusan Penguasaan Konsep</b> (Predict, Observe, Explain bagi setiap level).</li>
+        </ul>
+      </section>
+      <section class="mn-pg" data-mp="5" hidden>
+        <h3>Bantuan dan masalah biasa</h3>
+        <dl class="mn-keys">
+          <dt>Tiada suara Pak Ali</dt><dd>Pastikan bunyi peranti tidak senyap dan butang suara ditetapkan <b>SUARA: ON</b>. Tekan <b>DENGAR</b> sekali lagi.</dd>
+          <dt>Cerita tidak muncul</dt><dd>Cerita hanya dipaparkan kali pertama. Pemain yang sudah bermain terus ke peta.</dd>
+          <dt>Markah tidak naik di papan markah</dt><dd>Pastikan ada internet. Markah disimpan dalam peranti dan dihantar semula secara automatik apabila internet kembali.</dd>
+          <dt>Paparan pelik atau versi lama</dt><dd>Muat semula halaman (komputer: <b>Ctrl + Shift + R</b>; telefon: tutup dan buka semula tab).</dd>
+          <dt>Pelayar yang disyorkan</dt><dd>Google Chrome atau Microsoft Edge versi terkini.</dd>
+        </dl>
+      </section>
+    </div>
+    <div class="mn-foot">
+      <button class="btn alt small" id="mnPrev" type="button">&#9664; SEBELUM</button>
+      <span id="mnPage">1 / 6</span>
+      <button class="btn small" id="mnNext" type="button">SETERUSNYA &#9654;</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* =====================================================================
    TETAPAN GURU: tampal URL Web App Google Apps Script anda di sini.
@@ -1192,6 +1313,21 @@ function playScene(n){scClear();scN=n;const c=SCN[n];
 }
 function playIntro(n){introOn=true;bgmStop();unlockVoice();show('intro');playScene(1);}
 function endIntro(){scClear();stopVoice();rainStop();introOn=false;bgmStart();}
+/*v8*/
+/* ---- v8: panduan pengguna ---- */
+(function(){const M=$('manual'),tabs=[...M.querySelectorAll('[data-mt]')],pgs=[...M.querySelectorAll('[data-mp]')];let cur=0,back=null;
+  function go(n){cur=Math.max(0,Math.min(pgs.length-1,n));pgs.forEach((p,i)=>p.hidden=i!==cur);tabs.forEach((t,i)=>t.setAttribute('aria-selected',i===cur?'true':'false'));
+    $('mnPage').textContent=(cur+1)+' / '+pgs.length;$('mnPrev').disabled=cur===0;$('mnNext').textContent=cur===pgs.length-1?'TUTUP':'SETERUSNYA \u25B6';
+    M.querySelector('.mn-body').scrollTop=0;try{tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
+  function open(n){back=document.activeElement;try{stopVoice()}catch(e){}SFX.click();M.hidden=false;document.body.style.overflow='hidden';go(n||0);$('mnClose').focus({preventScroll:true});}
+  function close(){M.hidden=true;document.body.style.overflow='';SFX.click();if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}}
+  tabs.forEach((t,i)=>t.onclick=()=>{SFX.click();go(i)});
+  $('mnPrev').onclick=()=>{SFX.click();go(cur-1)};$('mnNext').onclick=()=>{if(cur===pgs.length-1)close();else{SFX.click();go(cur+1)}};
+  $('mnClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});
+  document.addEventListener('keydown',e=>{if(M.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&!/INPUT/.test(e.target.tagName))go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
+  $('splashHelp').onclick=()=>open(0);$('mapHelp').onclick=()=>open(1);$('playHelp').onclick=()=>open(2);
+})();
+
 $('csNext').onclick=()=>{SFX.click();playScene(scN+1)};
 $('introSkip').onclick=()=>{SFX.click();playScene(3)};
 $('csReplay').onclick=()=>{SFX.click();const c=SCN[scN];if(!c)return;introType('csText',c.text,30);speakScene(scN,c.text)};
