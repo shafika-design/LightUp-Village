@@ -1802,7 +1802,7 @@ function hideGuideHint(){guideOpened=true;document.querySelectorAll('.gh').forEa
 
 /* ---- video penutup + adegan raikan ---- */
 
-function figSVG(o){const K=TK,sk=o.skin||'#ffd2b0',S2=tst;
+function villSVG(o){const K=TK,sk=o.skin||'#ffd2b0',S2=tst;
   let g='';
   if(o.head==='tudung')g+=`<path d="M160 88 C88 88 66 150 70 205 C72 255 64 292 92 306 L228 306 C256 292 248 255 250 205 C254 150 232 88 160 88Z" fill="${o.tud}" ${S2(5)}/>`;
   if(o.hairBack)g+=o.hairBack;
@@ -1847,11 +1847,11 @@ const PAKCIK={head:'songkok',shirt:'#f0c040',shirtD:'#c99a20',pants:'#4a3a2a',sh
 function celebHTML(){const c=chGet()||TOON_DEF;
   return '<div class="celeb"><div class="celeb-bg">'+villageSVG({mode:'splash',par:'xMidYMax slice'})+'</div>'
    +'<div class="celeb-row">'
-   +'<div class="cf cf-a">'+figSVG(MAKCIK)+'</div>'
-   +'<div class="cf cf-b">'+figSVG(BUDAK)+'</div>'
+   +'<div class="cf cf-a">'+villSVG(MAKCIK)+'</div>'
+   +'<div class="cf cf-b">'+villSVG(BUDAK)+'</div>'
    +'<div class="cf cf-eng">'+toonSVG(c,'cross')+'<span class="cf-name">JURUTERA '+esc(S.name.toUpperCase())+'</span></div>'
-   +'<div class="cf cf-ali"><span class="cf-say">HORE! Terima kasih, Jurutera '+esc(S.name)+'!</span>'+figSVG(PAKALI)+'</div>'
-   +'<div class="cf cf-c">'+figSVG(PAKCIK)+'</div>'
+   +'<div class="cf cf-ali"><span class="cf-say">HORE! Terima kasih, Jurutera '+esc(S.name)+'!</span>'+villSVG(PAKALI)+'</div>'
+   +'<div class="cf cf-c">'+villSVG(PAKCIK)+'</div>'
    +'</div></div>';}
 
 /*v9*/
